@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sultan Car Rental Batam — Rental Mobil Premium 24/7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #162638;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6C0;
+    --cream: #FAF6EE;
+    --white: #FFFFFF;
+    --text-muted: #8A9BAD;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 600; font-size: 0.85rem;
+    padding: 0.6rem 1.4rem;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    overflow: hidden;
+    padding: 8rem 6vw 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      linear-gradient(135deg, #0D1B2A 0%, #162638 50%, #0a1520 100%);
+  }
+
+  /* Decorative grid lines */
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Car silhouette decorative shape */
+  .hero-shape {
+    position: absolute; right: -2%; top: 50%;
+    transform: translateY(-50%);
+    width: 55%; max-width: 680px;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-car-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    filter: saturate(0.7) brightness(0.9);
+    display: block;
+  }
+
+  /* Placeholder car illustration */
+  .hero-car-svg {
+    width: 90%; opacity: 0.6;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-badge svg { width: 14px; height: 14px; }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.08;
+    color: var(--white);
+    max-width: 580px;
+    position: relative; z-index: 2;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .hero-headline em {
+    font-style: italic; color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    position: relative; z-index: 2;
+    margin-bottom: 2.4rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem;
+    flex-wrap: wrap;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.45);
+  }
+  .btn-primary svg { width: 18px; height: 18px; transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    animation: fadeUp 0.7s 0.6s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── FLEET ── */
+  #fleet {
+    background: var(--cream);
+    padding: 6rem 6vw;
+  }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-sub {
+    font-size: 1rem; color: #5a6a7a; max-width: 500px; line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .car-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(13,27,42,0.12);
+    border-color: var(--gold);
+  }
+
+  .car-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1a2d42, #0d1b2a);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+
+  .car-thumb-icon {
+    font-size: 4rem; opacity: 0.15;
+    position: absolute;
+  }
+
+  .car-thumb-label {
+    position: absolute; top: 0.75rem; left: 0.75rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .car-svg {
+    width: 85%; opacity: 0.7;
+  }
+
+  .car-info { padding: 1.2rem; }
+  .car-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.3rem;
+  }
+  .car-type { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+  .car-specs {
+    display: flex; gap: 1rem;
+  }
+  .spec {
+    display: flex; align-items: center; gap: 0.35rem;
+    font-size: 0.78rem; color: #4a5a6a; font-weight: 500;
+  }
+  .spec svg { width: 14px; height: 14px; color: var(--gold); }
+
+  /* ── TRUST ── */
+  #trust {
+    background: var(--navy);
+    padding: 6rem 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #trust::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+
+  #trust .section-title { color: var(--white); }
+  #trust .section-sub { color: rgba(255,255,255,0.5); }
+
+  .rating-badge {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    padding: 1rem 1.8rem;
+    border-radius: 4px;
+    margin-bottom: 3rem;
+  }
+
+  .rating-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+
+  .rating-right { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .stars { display: flex; gap: 0.2rem; }
+  .star { color: var(--gold); font-size: 1.1rem; }
+
+  .rating-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .rating-source { font-size: 0.75rem; color: var(--gold-light); font-weight: 600; }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 1.8rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,0.4); }
+
+  .testi-quote {
+    font-size: 3rem; line-height: 1;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    opacity: 0.4;
+    position: absolute; top: 1rem; right: 1.2rem;
+  }
+
+  .testi-text {
+    font-size: 0.95rem; line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 1.4rem;
+    font-style: italic;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #8a6020);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; color: var(--navy); font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 600; color: var(--white); font-size: 0.9rem; }
+  .testi-origin { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ── FORM ── */
+  #book {
+    background: var(--cream);
+    padding: 6rem 6vw;
+  }
+
+  .form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    max-width: 1100px;
+  }
+
+  .form-left {}
+
+  .form-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 4px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(13,27,42,0.08);
+  }
+
+  .form-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.4rem;
+  }
+
+  .form-card p { font-size: 0.9rem; color: #6a7a8a; margin-bottom: 1.8rem; }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  label {
+    display: block;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 0.45rem;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #e0e8ef;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+
+  input::placeholder { color: #b0bec5; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 1.1rem;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    margin-top: 1.6rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+  }
+  .btn-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.5);
+  }
+
+  .form-perks {
+    margin-top: 2.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .perk {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 4px;
+  }
+
+  .perk-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .perk-icon svg { width: 18px; height: 18px; color: var(--gold); }
+  .perk-title { font-weight: 600; font-size: 0.88rem; color: var(--navy); margin-bottom: 0.2rem; }
+  .perk-desc { font-size: 0.8rem; color: #7a8a9a; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 3rem 6vw 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.5rem; margin-bottom: 2rem;
+  }
+
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  .footer-col h4 {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.55);
+    line-height: 1.8; text-decoration: none; display: block;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .footer-bottom p { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 200;
+  }
+
+  .wa-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: waPulse 3s infinite;
+  }
+  .wa-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+    animation: none;
+  }
+  .wa-btn svg { width: 32px; height: 32px; }
+
+  .wa-tooltip {
+    position: absolute; right: 70px; top: 50%;
+    transform: translateY(-50%);
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px; white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+    border: 1px solid var(--border);
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ── SECTION DIVIDER ── */
+  .section-cta-wrap {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    #hero { padding: 7rem 6vw 4rem; align-items: flex-start; }
+    .hero-shape { display: none; }
+    .hero-headline { font-size: clamp(2rem, 8vw, 3rem); }
+    .hero-stats { gap: 1.5rem; }
+    .stat-num { font-size: 1.5rem; }
+    .form-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0.8rem 1.2rem; }
+    #hero, #fleet, #trust, #book { padding-left: 5vw; padding-right: 5vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem 2rem; }
+    .form-card { padding: 1.5rem; }
+  }
+
+  /* Select custom arrow */
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23C9A84C' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Sultan <span>Car Rental</span></a>
+  <a href="#book" class="nav-cta">Pesan Sekarang →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-shape">
+    <!-- Decorative car SVG -->
+    <svg class="hero-car-svg" viewBox="0 0 640 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Car body -->
+      <rect x="60" y="160" width="520" height="90" rx="8" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+      <!-- Cabin -->
+      <path d="M180 160 L230 90 L420 90 L470 160Z" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+      <!-- Windows -->
+      <path d="M195 155 L235 105 L310 105 L310 155Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <path d="M320 105 L410 105 L450 155 L320 155Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <!-- Wheels -->
+      <circle cx="180" cy="250" r="44" fill="rgba(13,27,42,0.8)" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+      <circle cx="180" cy="250" r="22" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+      <circle cx="460" cy="250" r="44" fill="rgba(13,27,42,0.8)" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+      <circle cx="460" cy="250" r="22" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+      <!-- Headlights -->
+      <ellipse cx="575" cy="190" rx="14" ry="10" fill="rgba(201,168,76,0.4)" stroke="rgba(201,168,76,0.6)" stroke-width="1"/>
+      <ellipse cx="68" cy="190" rx="14" ry="10" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <!-- Ground line -->
+      <line x1="0" y1="294" x2="640" y2="294" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Stars -->
+      <circle cx="120" cy="50" r="1.5" fill="rgba(201,168,76,0.5)"/>
+      <circle cx="250" cy="30" r="1" fill="rgba(201,168,76,0.3)"/>
+      <circle cx="500" cy="60" r="2" fill="rgba(201,168,76,0.4)"/>
+      <circle cx="580" cy="20" r="1.5" fill="rgba(201,168,76,0.3)"/>
+      <circle cx="350" cy="45" r="1" fill="rgba(201,168,76,0.4)"/>
+    </svg>
+  </div>
+
+  <div class="hero-badge">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+    4.8/5 Bintang · Google Reviews
+  </div>
+
+  <h1 class="hero-headline">Teman <em>Perjalanan</em> Terpercaya di Batam, 24/7.</h1>
+
+  <p class="hero-sub">Pilih dari armada mobil kami yang bersih dan terawat dengan baik. Siap melayani kapan saja — untuk wisatawan, pebisnis, hingga warga lokal di seluruh Batam.</p>
+
+  <div class="hero-actions">
+    <a href="#book" class="btn-primary">
+      Pesan Sekarang
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="https://wa.me/6285766346662" target="_blank" style="color:rgba(255,255,255,0.5);font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Chat di WhatsApp
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">4.8★</span>
+      <span class="stat-label">Rating Google</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">Siap Melayani</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Pelanggan Puas</span>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <p class="section-label reveal">Armada Kami</p>
+  <h2 class="section-title reveal">Mobil yang Tepat untuk Setiap Perjalanan</h2>
+  <p class="section-sub reveal">Mau jalan-jalan sendiri atau bawa seluruh keluarga — kami punya pilihan yang pas buat kamu.</p>
+
+  <div class="fleet-grid">
+
+    <!-- Economy -->
+    <div class="car-card reveal">
+      <div class="car-thumb">
+        <span class="car-thumb-label">Economy</span>
+        <svg class="car-svg" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="100" width="320" height="55" rx="5" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <path d="M110 100 L150 55 L260 55 L300 100Z" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          <path d="M120 96 L152 65 L200 65 L200 96Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <path d="M208 65 L255 65 L285 96 L208 96Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <circle cx="115" cy="155" r="28" fill="#0a141e" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="115" cy="155" r="14" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <circle cx="285" cy="155" r="28" fill="#0a141e" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="285" cy="155" r="14" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <ellipse cx="353" cy="118" rx="10" ry="7" fill="rgba(201,168,76,0.4)" stroke="rgba(201,168,76,0.7)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="car-info">
+        <div class="car-name">Sedan Ekonomi</div>
+        <div class="car-type">mis. Toyota Avanza / Honda Brio</div>
+        <div class="car-specs">
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            4 Kursi
+          </span>
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Manual / Matic
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Family MPV -->
+    <div class="car-card reveal" style="transition-delay:0.1s">
+      <div class="car-thumb">
+        <span class="car-thumb-label">Family</span>
+        <svg class="car-svg" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="95" width="340" height="65" rx="6" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <path d="M100 95 L130 45 L280 45 L320 95Z" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          <path d="M112 90 L135 58 L195 58 L195 90Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <path d="M203 58 L270 58 L305 90 L203 90Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <circle cx="110" cy="160" r="32" fill="#0a141e" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="110" cy="160" r="16" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <circle cx="295" cy="160" r="32" fill="#0a141e" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="295" cy="160" r="16" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <ellipse cx="362" cy="115" rx="10" ry="7" fill="rgba(201,168,76,0.4)" stroke="rgba(201,168,76,0.7)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="car-info">
+        <div class="car-name">MPV Keluarga</div>
+        <div class="car-type">mis. Toyota Innova / Mitsubishi Xpander</div>
+        <div class="car-specs">
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            7 Kursi
+          </span>
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Matic
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUV -->
+    <div class="car-card reveal" style="transition-delay:0.2s">
+      <div class="car-thumb">
+        <span class="car-thumb-label">SUV</span>
+        <svg class="car-svg" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="90" width="350" height="70" rx="7" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <path d="M90 90 L120 40 L290 40 L325 90Z" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          <path d="M102 85 L125 54 L195 54 L195 85Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <path d="M203 54 L275 54 L308 85 L203 85Z" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <circle cx="100" cy="162" r="34" fill="#0a141e" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="100" cy="162" r="17" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <circle cx="300" cy="162" r="34" fill="#0a141e" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="300" cy="162" r="17" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <ellipse cx="367" cy="115" rx="11" ry="8" fill="rgba(201,168,76,0.4)" stroke="rgba(201,168,76,0.7)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="car-info">
+        <div class="car-name">SUV Premium</div>
+        <div class="car-type">mis. Toyota Fortuner / Mitsubishi Pajero</div>
+        <div class="car-specs">
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            7 Kursi
+          </span>
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Matic
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium -->
+    <div class="car-card reveal" style="transition-delay:0.3s">
+      <div class="car-thumb">
+        <span class="car-thumb-label">Premium</span>
+        <svg class="car-svg" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="105" width="330" height="55" rx="5" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <path d="M120 105 L155 60 L265 60 L300 105Z" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+          <path d="M132 100 L158 72 L205 72 L205 100Z" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+          <path d="M213 72 L258 72 L285 100 L213 100Z" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+          <circle cx="120" cy="160" r="27" fill="#0a141e" stroke="rgba(201,168,76,0.6)" stroke-width="2"/>
+          <circle cx="120" cy="160" r="13" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <circle cx="280" cy="160" r="27" fill="#0a141e" stroke="rgba(201,168,76,0.6)" stroke-width="2"/>
+          <circle cx="280" cy="160" r="13" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <ellipse cx="358" cy="122" rx="10" ry="7" fill="rgba(201,168,76,0.6)" stroke="rgba(201,168,76,0.9)" stroke-width="1"/>
+          <line x1="35" y1="187" x2="365" y2="187" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="car-info">
+        <div class="car-name">Eksekutif Premium</div>
+        <div class="car-type">mis. Toyota Camry / BMW 3-Series</div>
+        <div class="car-specs">
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            4 Kursi
+          </span>
+          <span class="spec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Matic
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-cta-wrap reveal">
+    <a href="#book" class="btn-primary">
+      Pesan Sekarang
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <p class="section-label reveal" style="position:relative;z-index:1;">Reputasi Kami</p>
+  <h2 class="section-title reveal" style="position:relative;z-index:1;">Dipercaya Ratusan Pelanggan Setia.</h2>
+  <p class="section-sub reveal" style="position:relative;z-index:1;">Jangan cuma percaya kata kami — dengar langsung dari pelanggan yang sudah merasakannya!</p>
+
+  <div class="rating-badge reveal" style="position:relative;z-index:1;">
+    <div class="rating-score">4.8</div>
+    <div class="rating-right">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="rating-source">Google Reviews</div>
+      <div class="rating-label">Berdasarkan 200+ ulasan terverifikasi</div>
+    </div>
+  </div>
+
+  <div class="testimonials" style="position:relative;z-index:1;">
+
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Mobilnya bersih banget waktu diantar — tidak ada bau, interior rapi, bensin penuh. Drivernya datang 10 menit lebih awal. Selalu pakai Sultan setiap kali ke Batam!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Ahmad R.</div>
+          <div class="testi-origin">Pebisnis, Jakarta</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:0.1s">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Pesan jam 11 malam untuk jemput bandara tengah malam. Langsung dibalas dan mobilnya tepat waktu. 24/7 beneran 24/7 nih! Luar biasa!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-origin">Wisatawan, Singapura</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:0.2s">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Rental mobil terbaik di Batam! Harga transparan, respons WhatsApp cepat, dan kendaraan selalu terawat. Sangat direkomendasikan!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">D</div>
+        <div>
+          <div class="testi-name">David L.</div>
+          <div class="testi-origin">Ekspatriat, Batam</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-cta-wrap reveal" style="position:relative;z-index:1;margin-top:3rem;">
+    <a href="#book" class="btn-primary">
+      Pesan Sekarang
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- BOOK / FORM -->
+<section id="book">
+  <p class="section-label reveal">Pesan Sekarang</p>
+  <h2 class="section-title reveal">Reservasi Mobil Kamu Hari Ini.</h2>
+  <p class="section-sub reveal">Isi detail di bawah ini dan kami akan langsung konfirmasi pesanan kamu via WhatsApp dalam hitungan menit. Gampang banget!</p>
+
+  <div class="form-wrap">
+    <div class="form-left">
+      <div class="form-card reveal">
+        <h3>Formulir Pemesanan</h3>
+        <p>Cepat, mudah, dan langsung dikonfirmasi via WhatsApp. Kami siap bantu kamu! 😊</p>
+
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" name="name" placeholder="Nama lengkap kamu" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Nomor WhatsApp / Telepon</label>
+            <input type="tel" id="phone" name="phone" placeholder="+62 8xx xxxx xxxx" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickup_date">Tanggal Penjemputan</label>
+              <input type="date" id="pickup_date" name="pickup_date" required>
+            </div>
+            <div class="form-group">
+              <label for="pickup_time">Jam Penjemputan</label>
+              <input type="time" id="pickup_time" name="pickup_time" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle">Pilihan Kendaraan</label>
+            <select id="vehicle" name="vehicle" required>
+              <option value="" disabled selected>Pilih jenis kendaraan</option>
+              <option value="Economy Sedan">Sedan Ekonomi</option>
+              <option value="Family MPV">MPV Keluarga (7 Kursi)</option>
+              <option value="Premium SUV">SUV Premium</option>
+              <option value="Premium Executive">Eksekutif Premium</option>
+              <option value="Not sure">Belum yakin — bantu saya pilih!</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Pesan Sekarang via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div class="form-perks reveal">
+        <div class="perk">
+          <div class="perk-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="perk-title">Buka 24 Jam, 7 Hari Seminggu</div>
+            <div class="perk-desc">Siang atau malam, hari biasa atau hari libur — kami selalu siap melayani kamu dengan sepenuh hati.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h.01-.01v2.92z"/></svg>
+          </div>
+          <div>
+            <div class="perk-title">Konfirmasi Instan via WhatsApp</div>
+            <div class="perk-desc">Pesanan langsung dikonfirmasi via WhatsApp — tidak perlu tunggu lama, tidak perlu kirim email.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <div class="perk-title">Mobil Bersih & Terawat</div>
+            <div class="perk-desc">Setiap mobil dibersihkan dan diperiksa sebelum digunakan. Kenyamanan kamu adalah prioritas utama kami.</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="perk-title">Antar Jemput ke Lokasi Kamu</div>
+            <div class="perk-desc">Mobil diantar ke hotel, pelabuhan ferry, atau bandara. Kami yang datang ke kamu — tinggal duduk santai!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Sultan <span>Car Rental</span></div>
+      <p class="footer-tagline">Rental mobil premium di Batam — tersedia 24/7 untuk wisatawan, ekspatriat, dan pelancong bisnis.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hubungi Kami</h4>
+      <a href="tel:+6285766346662">+62 857-6634-6662</a>
+      <a href="https://wa.me/6285766346662" target="_blank">Chat via WhatsApp</a>
+      <p style="margin-top:0.5rem">Buka 24 Jam<br>Senin — Minggu</p>
+    </div>
+    <div class="footer-col">
+      <h4>Lokasi</h4>
+      <p>Jl. Tiban Housing No.12<br>Blok A3, Tiban Baru<br>Kec. Sekupang<br>Kota Batam, Indonesia</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sultan Car Rental Batam. Semua hak dilindungi.</p>
+    <p>4.8 ★ di Google Reviews</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">Hubungi kami sekarang!</div>
+  <a href="https://wa.me/6285766346662" target="_blank" class="wa-btn" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Form → WhatsApp ──
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name     = document.getElementById('name').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const date     = document.getElementById('pickup_date').value;
+    const time     = document.getElementById('pickup_time').value;
+    const vehicle  = document.getElementById('vehicle').value;
+
+    // Format date nicely
+    const dateObj = new Date(date + 'T' + time);
+    const dateStr = dateObj.toLocaleDateString('id-ID', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    const timeStr = time;
+
+    const msg = encodeURIComponent(
+      `Halo Sultan Car Rental! 🚗\n\n` +
+      `Saya ingin memesan kendaraan:\n\n` +
+      `👤 Nama: ${name}\n` +
+      `📞 WhatsApp: ${phone}\n` +
+      `📅 Tanggal Jemput: ${dateStr}\n` +
+      `🕐 Waktu Jemput: ${timeStr}\n` +
+      `🚙 Jenis Kendaraan: ${vehicle}\n\n` +
+      `Mohon konfirmasi ketersediaan. Terima kasih!`
+    );
+
+    window.open(`https://wa.me/6285766346662?text=${msg}`, '_blank');
+  });
+
+  // ── Set min date to today ──
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('pickup_date').setAttribute('min', today);
+</script>
+</body>
+</html>
